@@ -26,7 +26,15 @@ TRANSLATION_DESC = (
 )
 
 
-def _level_schema(level_desc: str, sentence_count: str) -> dict:
+COMMON_CONDITIONS = (
+    "이 단계뿐 아니라 level1/level2/level3 세 버전 모두 동일한 핵심 정보와 의미를 담아야 하고, "
+    "세 버전의 분량(문장 수/길이)은 서로 비슷해야 한다 (난이도만 다르고 분량은 비슷하게). "
+    "문법적으로 정확하고 원어민이 쓴 것처럼 자연스러워야 하며, "
+    "'~것은 주목할 만하다', '결론적으로' 같은 반복적이고 뻔한 AI 말투는 피한다."
+)
+
+
+def _level_schema(level_desc: str) -> dict:
     return {
         "type": "object",
         "properties": {
@@ -36,7 +44,7 @@ def _level_schema(level_desc: str, sentence_count: str) -> dict:
             },
             "content_en": {
                 "type": "string",
-                "description": f"{level_desc} {sentence_count}",
+                "description": f"{level_desc} {COMMON_CONDITIONS}",
             },
             "translation_kr": {
                 "type": "string",
@@ -79,21 +87,21 @@ TOOL_SCHEMA = {
                 ),
             },
             "level1": _level_schema(
-                "CEFR A1~A2 수준의 아주 쉬운 영어로 다시 쓴다. 짧고 단순한 문장, "
-                "가장 기본적인 단어만 사용하고 관용구는 피한다. 문장 수를 늘리더라도 "
-                "각 문장은 짧고 쉽게 유지한다.",
-                "6~8문장.",
+                "CEFR A2 수준의 초급 영어로 다시 쓴다. 짧고 단순한 문장을 사용하고, "
+                "쉽고 일상적인 단어만 쓴다. 복잡한 문법과 어려운 표현은 피하고, "
+                "한 문장에는 하나의 핵심 내용만 담는다."
             ),
             "level2": _level_schema(
-                "CEFR B1~B2 수준의 중간 난이도 영어로 다시 쓴다. 일반적인 뉴스 어휘와 "
-                "약간 복잡한 문장 구조를 사용해도 되지만, 여전히 명확하고 읽기 쉬워야 한다.",
-                "5~7문장.",
+                "CEFR B1~B2 수준의 중급 영어로 다시 쓴다. 자연스럽고 적당히 다양한 "
+                "문장 구조를 사용하고, 문장 사이의 연결을 매끄럽게 만든다. "
+                "반복되는 표현은 줄이고 너무 어려운 단어는 피하면서, "
+                "자연스러운 영문 기사처럼 쓴다."
             ),
             "level3": _level_schema(
-                "CEFR C1 이상, 실제 신문 기사와 거의 비슷한 수준의 영어로 다시 쓴다. "
-                "자연스러운 저널리즘 문체, 관용구, 수동태, 복잡한 절을 자유롭게 사용해도 되고 "
-                "지나치게 단순화하지 않는다.",
-                "7~10문장.",
+                "CEFR C1 수준의 고급 영어로 다시 쓴다. 정확하고 수준 높은 어휘와 "
+                "다양한 문장 구조를 사용하고, 논리적인 흐름과 문장 간의 연결을 강화한다. "
+                "전문적인 영문 기사나 분석 보고서처럼 세련되게 쓰되, 불필요하게 어려운 "
+                "단어나 과장된 표현은 피하고 자연스럽게 쓴다."
             ),
         },
         "required": ["trivia_kr", "level1", "level2", "level3"],
