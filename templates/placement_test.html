@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}레벨 진단 테스트 — 레벨업 뉴스{% endblock %}
+
+{% block content %}
+  <h1>영어 레벨 진단 테스트</h1>
+  <p class="muted">5문제를 풀면 초급/중급/고급 중 어느 단계로 시작할지 정해드려요.</p>
+
+  <form method="post" class="quiz-form">
+    {% for q in questions %}
+      <fieldset class="quiz-question">
+        <legend>Q{{ loop.index }}.</legend>
+        {% if q.passage %}
+          <p class="quiz-passage">{{ q.passage }}</p>
+        {% endif %}
+        <p class="quiz-prompt">{{ q.question }}</p>
+        {% for choice in q.choices %}
+          <label class="quiz-choice">
+            <input type="radio" name="q{{ q.id }}" value="{{ loop.index0 }}" required>
+            {{ choice }}
+          </label>
+        {% endfor %}
+      </fieldset>
+    {% endfor %}
+
+    <button type="submit">제출하고 레벨 확인하기</button>
+  </form>
+{% endblock %}

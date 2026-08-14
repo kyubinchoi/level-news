@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.headline_kr }} — 레벨업 뉴스{% endblock %}
+
+{% block content %}
+  <a class="back-link" href="{{ url_for('index', level=article.level) }}">← 목록으로</a>
+
+  <div class="level-switch">
+    {% for lvl in [1, 2, 3] %}
+      <a
+        class="level-pill {% if lvl == article.level %}active{% endif %}"
+        href="{{ url_for('article_detail', article_id=article.id, level=lvl) }}"
+      >{{ level_names[lvl] }}</a>
+    {% endfor %}
+  </div>
+
+  <article class="article-detail">
+    <span class="card-source">{{ article.source }}</span>
+    <h1>{{ article.headline_kr }}</h1>
+
+    <section class="block block-en">
+      <h3>🇺🇸 {{ level_names[article.level] }} English</h3>
+      <p class="content-en">{{ article.content_en }}</p>
+    </section>
+
+    <section class="block block-kr">
+      <h3>🇰🇷 한국어 번역</h3>
+      <p>{{ article.translation_kr }}</p>
+    </section>
+
+    {% if article.trivia_kr %}
+    <section class="block block-trivia">
+      <h3>📚 뉴스 상식</h3>
+      <p>{{ article.trivia_kr }}</p>
+    </section>
+    {% endif %}
+
+    {% if article.vocab %}
+    <section class="block block-vocab">
+      <h3>💡 오늘의 단어</h3>
+      <ul class="vocab-list">
+        {% for v in article.vocab %}
+          <li>
+            <span class="vocab-word">{{ v.word }}</span>
+            <span class="vocab-meaning">{{ v.meaning_kr }}</span>
+            {% if v.example %}<span class="vocab-example">"{{ v.example }}"</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <a class="original-link" href="{{ article.url }}" target="_blank" rel="noopener noreferrer">
+      원문 기사 보러가기 ↗
+    </a>
+  </article>
+{% endblock %}

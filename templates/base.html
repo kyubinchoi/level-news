@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}레벨업 뉴스 — 내 수준에 맞는 영어 신문{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') if current_user.is_authenticated else url_for('login') }}">
+      <span class="brand-emoji">🪜</span>
+      <span class="brand-name">레벨업 뉴스</span>
+    </a>
+    <p class="tagline">내 영어 수준에 맞춰 읽는 오늘의 뉴스</p>
+
+    {% if current_user.is_authenticated %}
+      <nav class="top-nav">
+        <span class="user-email">{{ current_user.email }}</span>
+        <a href="{{ url_for('placement_test') }}">레벨 재진단</a>
+        <a href="{{ url_for('logout') }}">로그아웃</a>
+      </nav>
+    {% endif %}
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for message in messages %}
+            <p class="flash">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>매일 아침 자동으로 업데이트돼요 · 진단 결과에 따라 초급/중급/고급 중 선택해서 읽을 수 있어요</p>
+  </footer>
+</body>
+</html>

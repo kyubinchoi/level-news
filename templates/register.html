@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}회원가입 — 레벨업 뉴스{% endblock %}
+
+{% block content %}
+  <div class="auth-box">
+    <h1>회원가입</h1>
+    <p class="muted">가입하면 바로 5문제짜리 레벨 진단 테스트를 봐요.</p>
+    <form method="post" class="auth-form">
+      <label>이메일
+        <input type="email" name="email" required autofocus>
+      </label>
+      <label>비밀번호
+        <input type="password" name="password" required minlength="6">
+      </label>
+      <button type="submit">가입하고 진단 시작하기</button>
+    </form>
+    <p class="muted">이미 계정이 있나요? <a href="{{ url_for('login') }}">로그인</a></p>
+  </div>
+{% endblock %}

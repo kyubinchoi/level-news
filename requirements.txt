@@ -1,0 +1,9 @@
+flask==3.0.3
+flask-login==0.6.3
+feedparser==6.0.11
+anthropic==0.122.0
+apscheduler==3.10.4
+sqlalchemy==2.0.35
+python-dotenv==1.0.1
+gunicorn==23.0.0
+psycopg2-binary==2.9.9
